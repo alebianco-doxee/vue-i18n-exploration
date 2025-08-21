@@ -1,0 +1,16 @@
+{
+  "en": {
+    "components": {
+      "SFCEmbedded": {
+        "local": "🇬🇧 local value"
+      }
+    }
+  },
+  "it": {
+    "components": {
+      "SFCEmbedded": {
+        "local": "🇮🇹 valore locale"
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "vite-vue-starter",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "squeeze": "vue-i18n-locale-message squeeze --target=./src --output=./generated/messages.json",
+    "infuse": "vue-i18n-locale-message infuse --target=./src --locales=./generated/messages.json",
+    "list": "vue-i18n-locale-message list --locale=en --target-paths='./src/locales/*.json' --filename-match='^([\\w]*)\\.json'",
+    "extract": "vue-i18n-extract --vueFiles='./src/**/*.?(vue|ts)' --languageFiles='./src/**/*.json'",
+    "compile": "intlify compile --source='./src/**/*.?(vue|ts)' --output=./generated/intlify --format=ast",
+    "annotate": "intlify annotate --source='./src/**/*.?(vue|ts)' --details",
+    "dev:rspack": "rsbuild dev",
+    "build:rspack": "rsbuild build",
+    "dev:vite": "vite",
+    "build:vite": "vite build",
+    "postinstall": "jscodeshift ./node_modules/**/vue-i18n-locale-message/lib/*.js -t codemods-vue-i18n-locale-message.js",
+    "code": "pnpm run '/^(code):.*/'",
+    "code:squeezer": "code ./node_modules/**/vue-i18n-locale-message/lib/squeezer.js",
+    "code:infuser": "code ./node_modules/**/vue-i18n-locale-message/lib/infuser.js",
+    "code:utils": "code ./node_modules/**/vue-i18n-locale-message/lib/utils.js"
+  },
+  "stackblitz": {
+    "startCommand": "pnpm dev:rspack",
+    "env": {
+      "DEBUG": "unplugin-vue-i18n:*",
+      "NODE_ENV": "development"
+    }
+  },
+  "dependencies": {
+    "vue": "^3.5.18",
+    "vue-i18n": "^11.1.11"
+  },
+  "devDependencies": {
+    "@intlify/cli": "^0.13.1",
+    "@intlify/eslint-plugin-vue-i18n": "^4.1.0",
+    "@intlify/unplugin-vue-i18n": "^7.0.0-beta.2",
+    "@rsbuild/core": "^1.4.15",
+    "@rsbuild/plugin-vue": "^1.1.1",
+    "@tsconfig/node22": "^22.0.2",
+    "@types/node": "^22.17.2",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "@vue/tsconfig": "^0.8.1",
+    "eslint": "^9.33.0",
+    "eslint-plugin-vue": "^10.4.0",
+    "jscodeshift": "^17.3.0",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.2",
+    "vue-i18n-extract": "^2.0.7",
+    "vue-i18n-locale-message": "2.0.0-beta.6",
+    "vue-tsc": "^3.0.5"
+  },
+  "pnpm": {
+    "supportedArchitectures": {
+      "cpu": ["wasm32"]
+    }
+  }
+}

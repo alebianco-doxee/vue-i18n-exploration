@@ -1,0 +1,8 @@
+{
+  "installDependencies": true,
+  "startCommand": "pnpm dev:rspack",
+  "env": {
+    "DEBUG=*",
+    "NODE_ENV": "development"
+  }
+}
